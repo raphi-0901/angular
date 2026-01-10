@@ -85,8 +85,7 @@ export class Field<T> {
   private config = inject(SIGNAL_FORMS_CONFIG, {optional: true});
   /** @internal */
   readonly classes = Object.entries(this.config?.classes ?? {}).map(
-    ([className, computation]) =>
-      [className, computed(() => computation(this as Field<unknown>))] as const,
+    ([className, computation]) => [className, computed(() => computation(this.state()))] as const,
   );
 
   /** Any `ControlValueAccessor` instances provided on the host element. */
